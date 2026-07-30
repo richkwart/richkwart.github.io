@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Richard Asamoah Kwarteng, PMP — Systems &amp; Business Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0F1C2E;
+    --paper:#F6F5F1;
+    --slate:#3E5C76;
+    --cyan:#6FD6D0;
+    --amber:#E8A33D;
+    --graphite:#1A1A1A;
+    --line: rgba(246,245,241,0.16);
+    --line-strong: rgba(246,245,241,0.32);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.55;
+  }
+  .mono{ font-family:'IBM Plex Mono', monospace; letter-spacing:.02em;}
+  .serif{ font-family:'IBM Plex Serif', serif;}
+
+  a{ color:var(--cyan); }
+
+  .wrap{ max-width:960px; margin:0 auto; padding:0 28px; }
+
+  /* ---------- HEADER / HERO ---------- */
+  header.hero{
+    padding:72px 0 40px;
+    border-bottom:1px solid var(--line);
+    background:
+      linear-gradient(var(--line) 1px, transparent 1px) 0 0/100% 44px,
+      var(--ink);
+  }
+  .eyebrow{
+    font-size:12px;
+    text-transform:uppercase;
+    color:var(--cyan);
+    margin:0 0 18px;
+  }
+  h1.name{
+    font-size:clamp(34px,5vw,54px);
+    margin:0 0 6px;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  .role{
+    font-size:clamp(16px,2.2vw,20px);
+    color:var(--paper);
+    opacity:.82;
+    margin:0 0 28px;
+  }
+  .contact-row{
+    display:flex; flex-wrap:wrap; gap:18px;
+    font-size:13px; color:var(--paper); opacity:.75;
+  }
+  .contact-row span::before{ content:"— "; color:var(--slate); }
+
+  /* ---------- PIPELINE DIAGRAM (signature element) ---------- */
+  .pipeline{
+    margin-top:48px;
+    overflow-x:auto;
+    padding-bottom:6px;
+  }
+  .pipeline-track{
+    display:flex;
+    min-width:820px;
+    position:relative;
+    padding-top:6px;
+  }
+  .node{
+    flex:1;
+    position:relative;
+    padding-right:18px;
+  }
+  .node:last-child{ padding-right:0; flex:0 0 150px;}
+  .node .rail{
+    height:2px;
+    background:var(--line-strong);
+    position:relative;
+    margin-bottom:14px;
+  }
+  .node .dot{
+    width:9px; height:9px; border-radius:50%;
+    background:var(--cyan);
+    position:absolute; top:-3.5px; left:0;
+    box-shadow:0 0 0 4px rgba(111,214,208,0.15);
+  }
+  .node:last-child .dot{ background:var(--amber); box-shadow:0 0 0 4px rgba(232,163,61,0.18);}
+  .node .yr{ font-size:11px; color:var(--slate); display:block; margin-bottom:4px;}
+  .node .org{ font-size:13.5px; font-weight:600; color:var(--paper); margin:0 0 2px;}
+  .node .ttl{ font-size:12px; color:var(--paper); opacity:.7; }
+
+  /* ---------- SECTIONS ---------- */
+  section{ padding:56px 0; border-bottom:1px solid var(--line); }
+  section:last-of-type{ border-bottom:none; }
+  .section-head{
+    display:flex; align-items:baseline; gap:14px;
+    margin-bottom:28px;
+  }
+  .idx{ font-family:'IBM Plex Mono', monospace; color:var(--slate); font-size:13px; }
+  h2{
+    font-family:'IBM Plex Serif', serif;
+    font-size:26px; font-weight:600; margin:0;
+    color:var(--paper);
+  }
+
+  .summary p{
+    font-size:16px; max-width:66ch; opacity:.9;
+  }
+
+  /* Experience */
+  .job{ margin-bottom:34px; }
+  .job:last-child{ margin-bottom:0; }
+  .job-head{
+    display:flex; justify-content:space-between; align-items:baseline;
+    flex-wrap:wrap; gap:6px 20px;
+    border-left:2px solid var(--slate);
+    padding-left:16px;
+  }
+  .job-title{ font-size:16.5px; font-weight:600; margin:0; }
+  .job-org{ font-size:13.5px; color:var(--cyan); }
+  .job-meta{ font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--paper); opacity:.6; white-space:nowrap;}
+  ul.job-list{
+    margin:12px 0 0 16px; padding-left:16px;
+    font-size:14.5px; opacity:.88;
+  }
+  ul.job-list li{ margin-bottom:6px; }
+
+  /* Skills matrix */
+  .matrix{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(200px,1fr));
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .matrix-cell{
+    background:var(--ink);
+    padding:18px 20px;
+  }
+  .matrix-cell .cat{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; color:var(--amber); text-transform:uppercase;
+    display:block; margin-bottom:10px;
+  }
+  .matrix-cell .items{ font-size:13.5px; opacity:.88; }
+
+  /* Education / certs */
+  .edu-grid{ display:grid; gap:22px; }
+  .edu-card{
+    border:1px solid var(--line);
+    padding:20px 22px;
+    background:rgba(246,245,241,0.02);
+  }
+  .edu-degree{ font-weight:600; font-size:15.5px; margin:0 0 2px; }
+  .edu-org{ font-size:13px; color:var(--cyan); margin:0 0 10px; }
+  .edu-meta{
+    display:flex; gap:20px; flex-wrap:wrap;
+    font-family:'IBM Plex Mono', monospace; font-size:12px; opacity:.75;
+  }
+  .edu-meta strong{ color:var(--paper); opacity:1; }
+
+  .cert-list{ list-style:none; margin:0; padding:0; display:grid; gap:10px; }
+  .cert-list li{
+    display:flex; justify-content:space-between; gap:16px;
+    font-size:14px; border-bottom:1px dashed var(--line); padding-bottom:10px;
+  }
+  .cert-list li:last-child{ border-bottom:none; }
+  .cert-list .cdate{ font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--slate); white-space:nowrap;}
+
+  /* Projects */
+  .proj-grid{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  @media (max-width:700px){ .proj-grid{ grid-template-columns:1fr; } .job-meta{white-space:normal;} }
+  .proj-card{
+    border:1px solid var(--line); padding:20px;
+    background:rgba(246,245,241,0.02);
+  }
+  .proj-title{ font-weight:600; font-size:15px; margin:0 0 6px; }
+  .proj-stack{ font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--amber); margin-bottom:10px; display:block;}
+  .proj-desc{ font-size:13.5px; opacity:.85; margin:0; }
+
+  /* Footer */
+  footer{
+    padding:40px 0 60px;
+    text-align:center;
+  }
+  footer .sig{ font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--slate); }
+  footer a{ text-decoration:none; }
+  footer a:hover{ text-decoration:underline; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow mono">// Systems &amp; Business Analysis</p>
+    <h1 class="name serif">Richard Asamoah Kwarteng<span style="color:var(--slate)">, PMP</span></h1>
+    <p class="role">IT Business Analyst — bridging enterprise systems, data, and the people who run on them</p>
+    <div class="contact-row mono">
+      <span>Collinsville, IL</span>
+      <span>301-532-6026</span>
+      <span><a href="mailto:richkwart@ymail.com">richkwart@ymail.com</a></span>
+      <span><a href="https://linkedin.com/in/richkwart" target="_blank">linkedin.com/in/richkwart</a></span>
+    </div>
+
+    <div class="pipeline">
+      <div class="pipeline-track">
+        <div class="node">
+          <div class="rail"><div class="dot"></div></div>
+          <span class="yr mono">2015–2017</span>
+          <p class="org">Ghana Ports &amp; Harbors Authority</p>
+          <p class="ttl">IT Project Officer — ERP Implementation</p>
+        </div>
+        <div class="node">
+          <div class="rail"><div class="dot"></div></div>
+          <span class="yr mono">2020–2023</span>
+          <p class="org">Wookotech</p>
+          <p class="ttl">IT Business Analyst</p>
+        </div>
+        <div class="node">
+          <div class="rail"><div class="dot"></div></div>
+          <span class="yr mono">2023–2024</span>
+          <p class="org">Oxfam Ghana</p>
+          <p class="ttl">IT Operations Analyst</p>
+        </div>
+        <div class="node">
+          <div class="rail"><div class="dot"></div></div>
+          <span class="yr mono">2024–2026</span>
+          <p class="org">SIUE</p>
+          <p class="ttl">M.S. MIS + Research Analyst</p>
+        </div>
+        <div class="node">
+          <div class="rail"><div class="dot"></div></div>
+          <span class="yr mono">2026</span>
+          <p class="org" style="color:var(--amber)">Now</p>
+          <p class="ttl">Open to Business/Data Analyst roles</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="summary">
+  <div class="wrap">
+    <div class="section-head"><span class="idx">01</span><h2>Summary</h2></div>
+    <p>PMP-certified IT Business Analyst with an M.S. in Management Information Systems and five-plus years spanning enterprise ERP implementation, IT operations support, and applied data research. I translate business needs into technical specifications, and I translate systems back into plain language for the people who depend on them — across SAP, Oracle, and integrated platforms, in Agile environments, from Accra to Edwardsville.</p>
+  </div>
+</section>
+
+<section class="experience">
+  <div class="wrap">
+    <div class="section-head"><span class="idx">02</span><h2>Experience</h2></div>
+
+    <div class="job">
+      <div class="job-head">
+        <div>
+          <p class="job-title">Data Analytics Research Analyst <span class="job-org">— SIUE, Edwardsville IL</span></p>
+        </div>
+        <span class="job-meta">Aug 2025 – May 2026</span>
+      </div>
+      <ul class="job-list">
+        <li>Built Python/SQL pipelines for data extraction, transformation, and analysis, delivering stakeholder-ready summary reports.</li>
+        <li>Designed structured datasets and data models with a systems-thinking lens for accuracy and reproducibility.</li>
+        <li>Produced Power BI visualizations translating research findings for technical and non-technical audiences alike.</li>
+        <li>Managed multiple concurrent research initiatives from requirements through delivery.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <div>
+          <p class="job-title">IT Operations Analyst <span class="job-org">— Oxfam Ghana, Accra</span></p>
+        </div>
+        <span class="job-meta">Feb 2023 – Mar 2024</span>
+      </div>
+      <ul class="job-list">
+        <li>Tier 1/2 support for enterprise systems serving 200+ users; led incident resolution and root cause analysis.</li>
+        <li>Documented data flows, integration points, and processes to support cross-team knowledge transfer during migrations.</li>
+        <li>Built technical documentation and architecture diagrams in Visio, cutting average incident response time by 20%.</li>
+        <li>Monitored system KPIs and delivered end-user training that improved technology adoption.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <div>
+          <p class="job-title">IT Business Analyst <span class="job-org">— Wookotech, Accra</span></p>
+        </div>
+        <span class="job-meta">Jan 2020 – Nov 2023</span>
+      </div>
+      <ul class="job-list">
+        <li>Led requirements gathering and stakeholder interviews for ERP and enterprise application projects.</li>
+        <li>Authored BRDs, functional specs, and user stories with acceptance criteria for Agile sprint delivery.</li>
+        <li>Maintained requirements traceability matrices and supported UAT against acceptance criteria.</li>
+        <li>Streamlined approval chains across ERP workflows, reducing rework.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <div>
+          <p class="job-title">IT Project Officer <span class="job-org">— Ghana Ports &amp; Harbors Authority, Tema</span></p>
+        </div>
+        <span class="job-meta">Aug 2015 – Jul 2017</span>
+      </div>
+      <ul class="job-list">
+        <li>Supported ERP-related port management system implementation: requirements, use cases, vendor coordination.</li>
+        <li>Delivered technical documentation and risk assessments for executive stakeholders.</li>
+        <li>Tracked project timelines and Agile workflow via JIRA.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="skills">
+  <div class="wrap">
+    <div class="section-head"><span class="idx">03</span><h2>Technical Skills</h2></div>
+    <div class="matrix">
+      <div class="matrix-cell">
+        <span class="cat">Languages &amp; Data</span>
+        <div class="items">SQL, Python, JavaScript, JSON, XML</div>
+      </div>
+      <div class="matrix-cell">
+        <span class="cat">Enterprise Systems</span>
+        <div class="items">SAP, Oracle, Salesforce, REST APIs, Data Mapping, ETL, Middleware</div>
+      </div>
+      <div class="matrix-cell">
+        <span class="cat">Analysis &amp; Docs</span>
+        <div class="items">Requirements Gathering, Process Mapping, User Stories, BRDs, UML, Data Flow Diagrams, Visio</div>
+      </div>
+      <div class="matrix-cell">
+        <span class="cat">Tools &amp; Frameworks</span>
+        <div class="items">JIRA, ServiceNow, Git, Agile/Scrum, SDLC, ITIL, Power BI, MS Office</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="projects">
+  <div class="wrap">
+    <div class="section-head"><span class="idx">04</span><h2>Selected Projects</h2></div>
+    <div class="proj-grid">
+      <div class="proj-card">
+        <p class="proj-title">Bronze-to-Silver ETL Pipeline</p>
+        <span class="proj-stack">SQL Server · T-SQL · Stored Procedures</span>
+        <p class="proj-desc">Designed and debugged a multi-schema ETL stored procedure (<code>silver.load_silver</code>) transforming customer, product, sales, location, and category data from bronze to silver layers.</p>
+      </div>
+      <div class="proj-card">
+        <p class="proj-title">Research Data Visualization</p>
+        <span class="proj-stack">Power BI · Python · SQL</span>
+        <p class="proj-desc">Built dashboards translating structured research datasets into trend and pattern reporting for mixed technical/non-technical stakeholders at SIUE.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="education">
+  <div class="wrap">
+    <div class="section-head"><span class="idx">05</span><h2>Education</h2></div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <p class="edu-degree">M.S., Management Information Systems</p>
+        <p class="edu-org">Southern Illinois University Edwardsville</p>
+        <div class="edu-meta">
+          <span>Aug 2024 – May 2026</span>
+          <span>Cumulative GPA: <strong>3.90 / 4.0</strong></span>
+        </div>
+      </div>
+      <div class="edu-card">
+        <p class="edu-degree">B.S., Business Administration</p>
+        <p class="edu-org">University of Professional Studies, Accra</p>
+        <div class="edu-meta">
+          <span>Sept 2010 – Aug 2014</span>
+          <span>GPA: <strong>3.25 / 4.0</strong></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="certs">
+  <div class="wrap">
+    <div class="section-head"><span class="idx">06</span><h2>Certifications</h2></div>
+    <ul class="cert-list">
+      <li><span>Project Management Professional (PMP) — Project Management Institute</span><span class="cdate mono">Sep 2025</span></li>
+      <li><span>Google IT Support Professional Certificate — Google</span><span class="cdate mono">Completed</span></li>
+      <li><span>Project Management &amp; Other Tools for Career Development — UC Irvine</span><span class="cdate mono">Completed</span></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="sig">/ / built for review — richkwart@ymail.com — updated Jul 2026</p>
+  </div>
+</footer>
+
+</body>
+</html>
